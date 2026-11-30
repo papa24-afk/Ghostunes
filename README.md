@@ -39,7 +39,7 @@
 
 ## 📸 Screenshots
 
-### Desktop (Windows & macOS)
+### Desktop - Windows
 
 <table>
   <tr>
@@ -59,6 +59,29 @@
     <td align="center"><b>YouTube Music & Spotify Accounts</b></td>
   </tr>
 </table>
+
+
+### Desktop - macOS
+
+<table>
+  <tr>
+    <td><img src="screenshots/mac-explore.jpg" alt="Explore (macOS)"/></td>
+    <td><img src="screenshots/mac-lyrics.jpg" alt="Synced Lyrics (macOS)"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Explore & Genres</b></td>
+    <td align="center"><b>Synced Lyrics</b></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/mac-music-video.jpg" alt="Music Video (macOS)"/></td>
+    <td><img src="screenshots/mac-accounts.jpg" alt="Accounts (macOS)"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Music Video with Lyrics</b></td>
+    <td align="center"><b>YouTube Music & Spotify Accounts</b></td>
+  </tr>
+</table>
+
 
 ### Android
 
