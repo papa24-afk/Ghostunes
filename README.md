@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="screenshots/banner.png" width="520" alt="Ghosttunes"/>
+</p>
+
 # Ghosttunes 3.0.1 (phone) / 3.0.0 (PC)
 
 Music player for Android, Windows and Mac, with **Air transfer**. Grab the song that's playing out of one device with your hand (open hand → fist), carry it to another device, and open your hand there. It plays from the same second.
@@ -35,7 +39,35 @@ The phone app reads `version.json` from this repo (papa24-afk/Ghostunes, branch 
 
 ## Screenshots
 
-*(Screenshots of PC and phone apps to be added)*
+### Desktop (Windows & macOS)
+
+| Explore & Genres | Synced Lyrics |
+|---|---|
+| ![Explore](screenshots/pc-explore.jpg) | ![Synced Lyrics](screenshots/pc-lyrics.jpg) |
+
+| Music Video Mode | Accounts (YouTube Music & Spotify) |
+|---|---|
+| ![Music Video](screenshots/pc-music-video.jpg) | ![Accounts](screenshots/pc-accounts.png) |
+
+### Android
+
+<table>
+  <tr>
+    <td align="center"><b>Home</b><br><img src="screenshots/mobile-home.jpg" width="220" alt="Mobile Home"/></td>
+    <td align="center"><b>Now Playing</b><br><img src="screenshots/mobile-player-song.jpg" width="220" alt="Mobile Now Playing"/></td>
+    <td align="center"><b>Music Video</b><br><img src="screenshots/mobile-player-video.jpg" width="220" alt="Mobile Music Video"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Video &amp; Lyrics</b><br><img src="screenshots/mobile-video-lyrics.jpg" width="220" alt="Mobile Video and Lyrics"/></td>
+    <td align="center"><b>Full Lyrics</b><br><img src="screenshots/mobile-lyrics.jpg" width="220" alt="Mobile Full Lyrics"/></td>
+    <td align="center"><b>Listening Stats</b><br><img src="screenshots/mobile-stats.jpg" width="220" alt="Mobile Listening Stats"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Profile &amp; Accounts</b><br><img src="screenshots/mobile-profile.png" width="220" alt="Mobile Profile"/></td>
+    <td align="center"><b>Air Transfer Settings</b><br><img src="screenshots/mobile-settings-air.jpg" width="220" alt="Mobile Air Transfer Settings"/></td>
+    <td align="center"><b>About</b><br><img src="screenshots/mobile-settings-about.jpg" width="220" alt="Mobile About"/></td>
+  </tr>
+</table>
 
 ## Source
 
