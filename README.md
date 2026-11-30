@@ -67,6 +67,11 @@ The phone app reads `version.json` from this repo (papa24-afk/Ghostunes, branch 
     <td align="center"><b>Air Transfer Settings</b><br><img src="screenshots/mobile-settings-air.jpg" width="220" alt="Mobile Air Transfer Settings"/></td>
     <td align="center"><b>About</b><br><img src="screenshots/mobile-settings-about.jpg" width="220" alt="Mobile About"/></td>
   </tr>
+  <tr>
+    <td align="center"><b>Song Options</b><br><img src="screenshots/mobile-song-options.jpg" width="220" alt="Mobile Song Options"/></td>
+    <td></td>
+    <td></td>
+  </tr>
 </table>
 
 ## Source
