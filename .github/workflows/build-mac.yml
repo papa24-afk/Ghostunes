@@ -1,0 +1,41 @@
+# Builds the Ghosttunes Mac app on GitHub's own Macs (a Mac app can only be built on a Mac).
+# Runs by itself after every push to main/master, or by hand: Actions tab > "Build Mac app" > Run workflow.
+# When it finishes: open the run, scroll to "Artifacts", download "Ghosttunes-Mac" (a .dmg inside a zip).
+name: Build Mac app
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Build the app
+        run: npm run build
+
+      - name: Package for Mac (Apple Silicon + Intel)
+        # Not signed with an Apple certificate: on the Mac, right-click the app > Open the first time.
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --mac dmg --arm64 --x64 --publish never -c.directories.output=dist-mac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ghosttunes-Mac
+          path: source/dist-mac/*.dmg
+          if-no-files-found: error
