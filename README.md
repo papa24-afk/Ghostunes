@@ -8,7 +8,7 @@ Music player for Android, Windows and Mac, with **Air transfer**. Grab the song 
 |---|---|---|
 | **Android** | `android/Ghosttunes-3.0.1.apk` | Copy to the phone, open it, allow "install unknown apps" if asked. |
 | **Windows** | `windows/` (2 parts) | GitHub doesn't take files over 100 MB, so the installer is in two parts. Download both parts and `JOIN-ME.bat` into one folder, double-click `JOIN-ME.bat`, then run `Ghosttunes-Setup-3.0.0.exe`. If Windows says "protected your PC": More info → Run anyway. |
-| **Mac** | Built automatically by GitHub: **Actions** tab → **Build Mac app** → latest run → **Artifacts** → `Ghosttunes-Mac` | Unzip, open the `.dmg`, drag Ghosttunes to Applications. The first time, right-click the app → **Open** (it isn't signed with an Apple certificate). |
+| **Mac** | **Releases** page (`.dmg` for Apple Silicon `arm64` & Intel `x64`) or **Actions** tab → **Build Mac app** → latest run → **Artifacts** → `Ghosttunes-Mac` | Open the `.dmg` (or unzip `Ghosttunes-Mac`), drag Ghosttunes to Applications. The first time, right-click the app → **Open** (it isn't signed with an Apple certificate). |
 
 The Mac app can only be built on a Mac, so GitHub builds it on its own Macs after each push (`.github/workflows/build-mac.yml`). You can also start it by hand: Actions → Build Mac app → Run workflow.
 

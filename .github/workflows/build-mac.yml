@@ -1,15 +1,52 @@
 # Builds the Ghosttunes Mac app on GitHub's own Macs (a Mac app can only be built on a Mac).
-# Runs by itself after every push to main/master, or by hand: Actions tab > "Build Mac app" > Run workflow.
-# When it finishes: open the run, scroll to "Artifacts", download "Ghosttunes-Mac" (a .dmg inside a zip).
+# Runs by itself when source/ changes on main/master, when a release is published, or by hand:
+# Actions tab > "Build Mac app" > Run workflow.
+# When it finishes: open the run, scroll to "Artifacts", download "Ghosttunes-Mac" (DMGs inside a zip),
+# or download the .dmg directly from the GitHub Release page.
 name: Build Mac app
 
 on:
   push:
     branches: [main, master]
+    paths:
+      - 'source/**'
+  release:
+    types: [published]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag to attach DMGs to (e.g. v3.0.1)'
+        required: false
+        default: ''
+      attach_from_run:
+        description: 'Optional existing run ID to attach DMGs from without rebuilding'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
 
 jobs:
+  attach-existing:
+    if: github.event_name == 'workflow_dispatch' && inputs.attach_from_run != '' && inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built Mac DMGs from run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist-mac
+          gh run download "${{ inputs.attach_from_run }}" --repo "${{ github.repository }}" -n Ghosttunes-Mac -D dist-mac
+          find dist-mac -type f -exec ls -lh {} +
+      - name: Attach Mac DMGs to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find dist-mac -type f -name '*.dmg' -exec gh release upload "${{ inputs.release_tag }}" --repo "${{ github.repository }}" --clobber {} +
+
   mac:
+    if: github.event_name != 'workflow_dispatch' || inputs.attach_from_run == ''
     runs-on: macos-latest
     timeout-minutes: 60
     defaults:
@@ -39,3 +76,11 @@ jobs:
           name: Ghosttunes-Mac
           path: source/dist-mac/*.dmg
           if-no-files-found: error
+
+      - name: Attach Mac DMGs to Release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+        run: |
+          gh release upload "$RELEASE_TAG" dist-mac/*.dmg --repo "${{ github.repository }}" --clobber
