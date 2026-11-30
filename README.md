@@ -97,6 +97,12 @@
 
 ## 🤝 Air Transfer — How It Works
 
+<p align="center">
+  <video src="https://github.com/papa24-afk/Ghostunes/raw/main/screenshots/videos/air-transfer-demo-1.mp4" width="300" autoplay loop muted></video>
+  &nbsp;&nbsp;
+  <video src="https://github.com/papa24-afk/Ghostunes/raw/main/screenshots/videos/air-transfer-demo-2.mp4" width="300" autoplay loop muted></video>
+</p>
+
 <table>
   <tr>
     <td width="60">1.</td>
