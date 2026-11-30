@@ -195,8 +195,17 @@ Ghosttunes/
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
+## 👥 Contributors
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/papa24-afk"><img src="https://github.com/papa24-afk.png" width="80" style="border-radius:50%"/><br><b>D!g!†@L G#0$†</b></a><br>Creator & Lead Developer</td>
+    <td align="center"><a href="https://github.com/kopoks"><img src="https://github.com/kopoks.png" width="80" style="border-radius:50%"/><br><b>kpoks</b></a><br>Core Contributor</td>
+  </tr>
+</table>
+
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/papa24-afk">D!g!†@L G#0$†</a>
+  Made with ❤️ by <a href="https://github.com/papa24-afk">D!g!†@L G#0$†</a> & <a href="https://github.com/kopoks">kpoks</a>
 </p>
